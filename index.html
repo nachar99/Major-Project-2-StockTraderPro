@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Pacifico&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Pacifico&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js"></script>
+    <script
+      src="https://kit.fontawesome.com/ac5d68a991.js"
+      crossorigin="anonymous"
+    ></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <div class="nav-left-side">
+          <i class="fa-solid fa-chart-line" id="nav-icon"></i>
+          <h1 class="nav-h1">StockTracker Pro</h1>
+        </div>
+        <div class="nav-right-side">
+          <li class="li-right">
+            Portfolio Value:<br /><a class="right-side-a">$0.00</a>
+          </li>
+          <li class="li-right">Stocks Owned:<a class="right-side-a">0</a></li>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="search-section">
+        <form method="post" id="form" class="form">
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="stock-name"
+              name="stock-name"
+              placeholder="Enter stock symbol or company name (e.g., AAPL, Apple, Microsoft)"
+              required
+            />
+          </div>
+
+          <button type="submit" id="search-button">
+            <i class="fa-solid fa-magnifying-glass"></i
+            ><span>Search Stock</span>
+          </button>
+        </form>
+        <div class="quick-search">
+          <span>Quick Search:</span>
+          <li class="search-li">AAPL</li>
+          <li class="search-li">GOOGL</li>
+          <li class="search-li">MSFT</li>
+          <li class="search-li">TSLA</li>
+          <li class="search-li">AMZN</li>
+        </div>
+      </section>
+      <section class="stock-details" hidden>
+        <div class="stock-details-top">
+          <div class="stock-details-top-left-side">
+            <h2>Stock Name</h2>
+            <span>AAPL</span>
+          </div>
+          <button>
+            <i class="fa-solid fa-star"></i><span>Add to Watchlist</span>
+          </button>
+        </div>
+        <section class="stock-details-mid">
+          <div class="mid-left-side">
+            <h1>$211.38</h1>
+            <span>$-9.78 (-4.63%)</span>
+          </div>
+
+          <div class="mid-right-side">
+            <ul>
+              <li>Open: <span>$219.85</span></li>
+              <li>High: <span>$212.87</span></li>
+              <li>Low: <span>$203.92</span></li>
+              <li>Volume: <span>3,054,830</span></li>
+            </ul>
+          </div>
+        </section>
+        <section class="stock-details-lower">
+          <h2>Portfolio Management</h2>
+          <div class="lower-mid-section">
+            <h5>Number of Shares Owned:</h5>
+            <span
+              ><input type="number" placeholder="0" /><button type="submit">
+                Update Shares
+              </button></span
+            >
+          </div>
+          <div class="lower-lower-section">
+            <li><span>Current Holdings:</span><span>10 Shares</span></li>
+            <li><span>Position Value:</span><strong>$2113.50</strong></li>
+          </div>
+        </section>
+      </section>
+      <section class="watchlist">
+        <div class="watchlist-top">
+          <div class="watchlist-top-left">
+            <i class="fa-solid fa-star"></i>
+            <h1>Your Watchlist</h1>
+          </div>
+          <button class="watchlist-top-right">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            <span>Refresh Prices</span>
+          </button>
+        </div>
+        <div class="watchlist-chart">
+          <i class="fa-solid fa-chart-line"></i>
+          <p>Your watchlist is empty</p>
+          <span
+            >Search for stocks and add them to your watchlist to track their
+            performance</span
+          >
+        </div>
+      </section>
+      <section class="portfolio-summary">
+        <div class="portfolio-summary-top">
+          <div class="portfolio-top-left">
+            <i class="fa-solid fa-briefcase"></i>
+            <h1>Portfolio Summary</h1>
+          </div>
+          <button class="portfolio-top-right">
+            <i class="fa-solid fa-download"></i>
+            <span>Export Data</span>
+          </button>
+        </div>
+        <ul>
+          <li>
+            <p>Total Portfolio Value</p>
+            <span>$0.00</span>
+          </li>
+          <li>
+            <p>Number of Positions</p>
+            <span>0</span>
+          </li>
+          <li>
+            <p>Top Performing Stock</p>
+            <span>-</span>
+          </li>
+          <li>
+            <p>Today's change</p>
+            <span id="portfolio-summary-interactive-number">+$0.00</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
