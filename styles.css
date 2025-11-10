@@ -93,7 +93,7 @@ main {
 }
 
 .search-bar input {
-  width: 30rem;
+  width: 40vw;
   height: 2.5rem;
   padding-left: 1.5rem;
   border-radius: 0.5rem;
@@ -393,7 +393,6 @@ li {
 }
 
 .portfolio-summary {
-  margin-top: 3rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -471,4 +470,185 @@ li {
 }
 #portfolio-summary-interactive-number {
   color: rgb(10, 116, 40);
+}
+
+@media screen and (max-width: 655px) {
+  /* Styles to apply when screen width is 600px or less */
+  .nav-h1 {
+    font-size: 1rem;
+  }
+  #nav-icon {
+    font-size: 1.25rem;
+  }
+
+  .nav-right-side {
+    padding: 0;
+  }
+  .nav-left-side {
+    padding: 0;
+  }
+  .li-right {
+    font-size: 0.6rem;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0rem;
+    flex-wrap: wrap;
+  }
+  .right-side-a {
+    font-size: 0.75rem;
+  }
+  main {
+    padding: 0 1rem;
+  }
+  .search-section {
+    padding: 1rem;
+  }
+  .form {
+    flex-direction: row;
+    gap: 0.5rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .search-bar input {
+    width: 100%;
+  }
+  #search-button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  .lower-lower-section {
+    flex-direction: column;
+  }
+  .lower-lower-section li {
+    width: 100%;
+  }
+  .stock-details-mid {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+
+@media screen and (min-width: 625px) and (max-width: 724px) {
+  main {
+    padding: 0 1rem;
+  }
+  .search-section {
+    padding: 1rem;
+  }
+  .form {
+    flex-direction: row;
+    gap: 0.5rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .search-bar input {
+    width: 100%;
+  }
+  #search-button {
+    padding: 0.5rem 0.75rem;
+  }
+}
+@media (max-width: 750px) {
+  .quick-search {
+    width: 20rem;
+  }
+  .quick-search span {
+    color: rgb(83, 82, 82);
+    font-size: 0.6rem;
+    font-weight: 600;
+  }
+
+  .search-li {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid rgba(209, 209, 209, 0.899);
+    border-radius: 0.375rem;
+    color: black;
+    font-size: 0.6rem;
+    font-weight: 600;
+  }
+
+  .lower-mid-section span {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+  .lower-mid-section span input {
+    width: 80%;
+    padding: 0.75rem 1.5rem;
+  }
+  .lower-mid-section span button {
+    width: 100px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.375rem;
+    background-color: rgb(17, 77, 230);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    border: none;
+  }
+}
+
+@media (max-width: 825px) {
+  .portfolio-summary ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .portfolio-summary ul li {
+    width: 40%;
+    height: 20vh;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+    gap: 2rem;
+    border: 1px solid lightgray;
+    padding: 1rem;
+    text-align: center;
+  }
+  .portfolio-summary ul li p {
+    font-size: 0.75rem;
+  }
+  .portfolio-summary ul li span {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  .portfolio-top-left h1 {
+    font-size: 1rem;
+  }
+  .portfolio-top-left i {
+    font-size: 2rem;
+  }
+  .watchlist-top-left h1 {
+    font-size: 1rem;
+  }
+  .watchlist-top-left i {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 530px) {
+  .portfolio-top-right {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  .watchlist-top-right {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  .stock-details-top button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
 }
