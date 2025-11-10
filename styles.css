@@ -597,7 +597,7 @@ li {
   .portfolio-summary ul {
     display: flex;
     flex-direction: row;
-    justify-content: space-around;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
