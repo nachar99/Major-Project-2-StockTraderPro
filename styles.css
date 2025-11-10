@@ -554,15 +554,6 @@ li {
   }
 }
 @media (max-width: 750px) {
-  .quick-search {
-    width: 20rem;
-  }
-  .quick-search span {
-    color: rgb(83, 82, 82);
-    font-size: 0.6rem;
-    font-weight: 600;
-  }
-
   .search-li {
     padding: 0.25rem 0.5rem;
     border: 1px solid rgba(209, 209, 209, 0.899);
@@ -590,6 +581,30 @@ li {
     font-weight: 600;
     color: white;
     border: none;
+  }
+  .quick-search {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+    gap: 1rem;
+    align-items: center;
+  }
+  .quick-search span {
+    color: rgb(83, 82, 82);
+    font-size: 0.6rem;
+    font-weight: 600;
+  }
+
+  .search-li {
+    padding: 0.125rem 0.25rem;
+    border: 1px solid rgba(209, 209, 209, 0.899);
+    border-radius: 0.375rem;
+    color: black;
+    font-size: 0.6rem;
+    font-weight: 600;
+    align-self: center;
+    align-items: center;
   }
 }
 
@@ -635,6 +650,24 @@ li {
   }
   .watchlist-top-left i {
     font-size: 2rem;
+  }
+  .mid-left-side h1 {
+    font-size: 2rem;
+  }
+  .mid-left-side span {
+    font-size: 0.75rem;
+  }
+  .mid-right-side li {
+    font-size: 0.6rem;
+  }
+  .mid-right-side span {
+    font-size: 0.75rem;
+  }
+  .stock-details-mid {
+    padding: 1rem;
+  }
+  .stock-details-mid {
+    width: 100%;
   }
 }
 
