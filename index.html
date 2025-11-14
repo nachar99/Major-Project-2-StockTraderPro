@@ -16,7 +16,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
-    <script src="./app.js"></script>
+    <script defer src="./app.js"></script>
     <script
       src="https://kit.fontawesome.com/ac5d68a991.js"
       crossorigin="anonymous"
@@ -32,15 +32,19 @@
         </div>
         <div class="nav-right-side">
           <li class="li-right">
-            Portfolio Value:<br /><a class="right-side-a">$0.00</a>
+            Portfolio Value:<br /><a class="right-side-a" id="portfolio-value"
+              >$0.00</a
+            >
           </li>
-          <li class="li-right">Stocks Owned:<a class="right-side-a">0</a></li>
+          <li class="li-right">
+            Stocks Owned:<a class="right-side-a" id="stocks-owned">0</a>
+          </li>
         </div>
       </nav>
     </header>
     <main>
       <section class="search-section">
-        <form method="post" id="form" class="form">
+        <form id="form" class="form">
           <div class="search-bar">
             <i class="fa-solid fa-magnifying-glass"></i>
             <input
@@ -57,53 +61,83 @@
             ><span>Search Stock</span>
           </button>
         </form>
+        <div id="search-dropdown" class="hidden"></div>
+
         <div class="quick-search">
           <span>Quick Search:</span>
-          <li class="search-li">AAPL</li>
-          <li class="search-li">GOOGL</li>
-          <li class="search-li">MSFT</li>
-          <li class="search-li">TSLA</li>
-          <li class="search-li">AMZN</li>
+          <button class="search-li" onClick="quickSearchClicked(this)">
+            AAPL
+          </button>
+          <button class="search-li" onClick="quickSearchClicked(this)">
+            GOOGL
+          </button>
+          <button class="search-li" onClick="quickSearchClicked(this)">
+            MSFT
+          </button>
+          <button class="search-li" onClick="quickSearchClicked(this)">
+            TSLA
+          </button>
+          <button class="search-li" onClick="quickSearchClicked(this)">
+            AMZN
+          </button>
         </div>
       </section>
-      <section class="stock-details" hidden>
+      <section class="loader-display">
+        <div class="loader">
+          <div class="loader-animation"></div>
+          <p>Loading <span id="loading-name">AAPL</span> data...</p>
+        </div>
+      </section>
+
+      <section class="stock-details" id="stock-details" hidden>
         <div class="stock-details-top">
           <div class="stock-details-top-left-side">
-            <h2>Stock Name</h2>
-            <span>AAPL</span>
+            <h2 id="stock-name-display">Stock Name</h2>
+            <span id="stock-symbol">AAPL</span>
           </div>
-          <button>
+          <button id="watchlist-button" onclick="watchlistBtnClicked()">
             <i class="fa-solid fa-star"></i><span>Add to Watchlist</span>
           </button>
         </div>
         <section class="stock-details-mid">
           <div class="mid-left-side">
-            <h1>$211.38</h1>
-            <span>$-9.78 (-4.63%)</span>
+            <h1 id="stock-price">$211.38</h1>
+            <span id="stock-changes">$-9.78 (-4.63%)</span>
           </div>
 
           <div class="mid-right-side">
             <ul>
-              <li>Open: <span>$219.85</span></li>
-              <li>High: <span>$212.87</span></li>
-              <li>Low: <span>$203.92</span></li>
-              <li>Volume: <span>3,054,830</span></li>
+              <li>Open: <span id="stock-open">$219.85</span></li>
+              <li>High: <span id="stock-high">$212.87</span></li>
+              <li>Low: <span id="stock-low">$203.92</span></li>
+              <li>Volume: <span id="stock-volume">3,054,830</span></li>
             </ul>
           </div>
         </section>
+
         <section class="stock-details-lower">
           <h2>Portfolio Management</h2>
           <div class="lower-mid-section">
             <h5>Number of Shares Owned:</h5>
             <span
-              ><input type="number" placeholder="0" /><button type="submit">
+              ><input type="number" placeholder="0" id="shares-input" /><button
+                type="submit"
+                onClick="updateSharesClicked()"
+                id="update-shares-btn"
+              >
                 Update Shares
               </button></span
             >
           </div>
           <div class="lower-lower-section">
-            <li><span>Current Holdings:</span><span>10 Shares</span></li>
-            <li><span>Position Value:</span><strong>$2113.50</strong></li>
+            <li>
+              <span>Current Holdings:</span
+              ><span id="current-holdings">0 Shares</span>
+            </li>
+            <li>
+              <span>Position Value:</span
+              ><strong id="shares-value">$0.00</strong>
+            </li>
           </div>
         </section>
       </section>
@@ -113,18 +147,27 @@
             <i class="fa-solid fa-star"></i>
             <h1>Your Watchlist</h1>
           </div>
-          <button class="watchlist-top-right" >
+          <button
+            class="watchlist-top-right"
+            id="refresh-button"
+            onclick="refreshBtnClicked()"
+          >
             <i class="fa-solid fa-arrows-rotate"></i>
             <span>Refresh Prices</span>
           </button>
         </div>
-        <div class="watchlist-chart">
-          <i class="fa-solid fa-chart-line" class="i-need-fixing"></i>
-          <p>Your watchlist is empty</p>
-          <span
-            >Search for stocks and add them to your watchlist to track their
-            performance</span
-          >
+        <div class="watchlist-parent">
+          <ul class="watchlist-list"></ul>
+          <div class="watchlist-display">
+            <div class="watchlist-chart">
+              <i class="fa-solid fa-chart-line" class="i-need-fixing"></i>
+              <p>Your watchlist is empty</p>
+              <span
+                >Search for stocks and add them to your watchlist to track their
+                performance</span
+              >
+            </div>
+          </div>
         </div>
       </section>
       <section class="portfolio-summary">
@@ -133,7 +176,7 @@
             <i class="fa-solid fa-briefcase" class="i-need-fixing"></i>
             <h1>Portfolio Summary</h1>
           </div>
-          <button class="portfolio-top-right" >
+          <button class="portfolio-top-right">
             <i class="fa-solid fa-download"></i>
             <span>Export Data</span>
           </button>
@@ -141,11 +184,11 @@
         <ul>
           <li>
             <p>Total Portfolio Value</p>
-            <span>$0.00</span>
+            <span id="portfolio-value-footer">$0.00</span>
           </li>
           <li>
             <p>Number of Positions</p>
-            <span>0</span>
+            <span id="stocks-owned-footer">0</span>
           </li>
           <li>
             <p>Top Performing Stock</p>
